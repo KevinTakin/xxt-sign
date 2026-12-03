@@ -95,10 +95,12 @@ struct AuthView: View {
                         .multilineTextAlignment(.center)
                         .padding(.top, 4)
 
+                    Text(LocalStore.versionText)
+                        .font(.system(size: 10))
+                        .foregroundColor(.appDim.opacity(0.7))
+
                     Spacer(minLength: 30)
                 }
-                .frame(maxWidth: 500)
-                .frame(maxWidth: .infinity)
                 .padding(.horizontal, 24)
             }
         }
