@@ -69,45 +69,51 @@ struct AuroraBackground: View {
     @State private var animate = false
 
     var body: some View {
-        ZStack {
-            Color.appBG.ignoresSafeArea()
-            Circle()
-                .fill(
-                    RadialGradient(
-                        colors: [Color.appAccent.opacity(0.34), Color.clear],
-                        center: .center,
-                        startRadius: 0,
-                        endRadius: 260
+        GeometryReader { geometry in
+            ZStack {
+                Color.appBG
+                Circle()
+                    .fill(
+                        RadialGradient(
+                            colors: [Color.appAccent.opacity(0.34), Color.clear],
+                            center: .center,
+                            startRadius: 0,
+                            endRadius: 260
+                        )
                     )
-                )
-                .frame(width: 540, height: 540)
-                .blur(radius: 46)
-                .offset(x: animate ? -120 : -170, y: animate ? -280 : -330)
-            Circle()
-                .fill(
-                    RadialGradient(
-                        colors: [Color.appAccent2.opacity(0.22), Color.clear],
-                        center: .center,
-                        startRadius: 0,
-                        endRadius: 240
+                    .frame(width: 540, height: 540)
+                    .blur(radius: 46)
+                    .offset(x: animate ? -120 : -170, y: animate ? -280 : -330)
+                Circle()
+                    .fill(
+                        RadialGradient(
+                            colors: [Color.appAccent2.opacity(0.22), Color.clear],
+                            center: .center,
+                            startRadius: 0,
+                            endRadius: 240
+                        )
                     )
-                )
-                .frame(width: 500, height: 500)
-                .blur(radius: 52)
-                .offset(x: animate ? 160 : 110, y: animate ? -230 : -180)
-            Circle()
-                .fill(
-                    RadialGradient(
-                        colors: [Color.appOK.opacity(0.10), Color.clear],
-                        center: .center,
-                        startRadius: 0,
-                        endRadius: 220
+                    .frame(width: 500, height: 500)
+                    .blur(radius: 52)
+                    .offset(x: animate ? 160 : 110, y: animate ? -230 : -180)
+                Circle()
+                    .fill(
+                        RadialGradient(
+                            colors: [Color.appOK.opacity(0.10), Color.clear],
+                            center: .center,
+                            startRadius: 0,
+                            endRadius: 220
+                        )
                     )
-                )
-                .frame(width: 460, height: 460)
-                .blur(radius: 60)
-                .offset(x: animate ? 70 : 20, y: animate ? -120 : -80)
+                    .frame(width: 460, height: 460)
+                    .blur(radius: 60)
+                    .offset(x: animate ? 70 : 20, y: animate ? -120 : -80)
+            }
+            .frame(width: geometry.size.width, height: geometry.size.height)
+            .clipped()
         }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
         .onAppear {
             withAnimation(.easeInOut(duration: 9).repeatForever(autoreverses: true)) {
                 animate = true
