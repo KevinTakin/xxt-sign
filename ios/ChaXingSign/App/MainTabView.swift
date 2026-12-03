@@ -38,6 +38,8 @@ struct MainTabView: View {
         ZStack {
             AuroraBackground()
             content
+                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             tabBar
@@ -112,6 +114,8 @@ struct MainTabView: View {
                 .buttonStyle(.plain)
             }
         }
+        .frame(maxWidth: 560)
+        .frame(maxWidth: .infinity)
         .padding(.top, 8)
         .padding(.horizontal, 10)
         .padding(.bottom, 4)
