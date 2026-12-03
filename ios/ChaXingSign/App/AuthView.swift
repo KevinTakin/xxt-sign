@@ -97,6 +97,8 @@ struct AuthView: View {
 
                     Spacer(minLength: 30)
                 }
+                .frame(maxWidth: 500)
+                .frame(maxWidth: .infinity)
                 .padding(.horizontal, 24)
             }
         }
