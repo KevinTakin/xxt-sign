@@ -34,13 +34,21 @@ ios/
 
 ## 构建
 
-Windows 无法直接编译 iOS，使用 GitHub Actions：
+Windows 无法直接编译 iOS，提供两种云端构建方式。
 
-1. 手动触发或推送 `ios/**`
-2. macOS Runner 使用 XcodeGen 生成工程
-3. `xcodebuild` 编译
-4. 打包 `海棠校园签到通-unsigned.ipa` 并上传 Artifact
-5. 下载后用全能签签名安装
+### Codemagic（推荐）
+
+仓库根目录已包含 `codemagic.yaml`：
+
+1. 打开 https://codemagic.io/start/ ，用 GitHub 登录
+2. Add application，选择 `KevinTakin/xxt-sign`
+3. 选择 `ios-unsigned` workflow，点击 Start new build
+4. 构建完成后在 Artifacts 下载 `海棠校园签到通-unsigned.ipa`
+5. 用全能签导入并签名安装
+
+### GitHub Actions
+
+`.github/workflows/ios.yml` 也会构建未签名 IPA。当前账号的 macOS Runner 分配存在问题（`macos-14` 配置不支持、`macos-13` 长时间排队），所以优先使用 Codemagic。
 
 ## 安全
 
