@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海棠校园签到通 · iOS UI 预览</title>
+<style>
+  :root {
+    --page: #05060a;
+    --panel: #0d0f15;
+    --panel-2: #12151d;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-soft: rgba(255, 255, 255, 0.05);
+    --text: #eef0f6;
+    --sub: #9aa2b4;
+    --dim: #6b7288;
+    --accent: #6e6bff;
+    --accent-2: #9d7bff;
+    --ok: #3ddc97;
+    --fail: #ff6b81;
+    --warn: #ffb454;
+    --radius: 22px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background:
+      radial-gradient(1100px 620px at 12% -8%, rgba(110, 107, 255, 0.16), transparent 60%),
+      radial-gradient(900px 560px at 92% 4%, rgba(61, 220, 151, 0.08), transparent 55%),
+      var(--page);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC",
+      "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1780px;
+    margin: 0 auto;
+    padding: 56px 40px 80px;
+  }
+
+  .eyebrow {
+    color: var(--accent-2);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .page-head h1 {
+    margin: 12px 0 8px;
+    font-size: 42px;
+    letter-spacing: -0.03em;
+  }
+
+  .page-head p {
+    margin: 0;
+    color: var(--sub);
+    font-size: 15px;
+  }
+
+  .tokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 26px 0 34px;
+  }
+
+  .token {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--sub);
+    font-size: 12px;
+  }
+
+  .swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: 0 0 14px currentColor;
+  }
+
+  .screens {
+    display: flex;
+    gap: 34px;
+    overflow-x: auto;
+    padding: 10px 4px 26px;
+    scrollbar-width: thin;
+  }
+
+  .phone-wrap { flex: 0 0 auto; }
+
+  .phone-label {
+    margin: 0 0 12px 6px;
+    color: var(--sub);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+
+  .phone {
+    position: relative;
+    width: 390px;
+    height: 844px;
+    border-radius: 54px;
+    background: #07080c;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      0 40px 90px rgba(0, 0, 0, 0.65),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    overflow: hidden;
+  }
+
+  .notch {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 118px;
+    height: 30px;
+    border-radius: 18px;
+    background: #000;
+    z-index: 20;
+  }
+
+  .status {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 26px 0;
+    font-size: 12px;
+    color: #dfe3ec;
+    z-index: 15;
+  }
+
+  .status .right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #cdd3e0;
+  }
+
+  .battery {
+    width: 22px;
+    height: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 3px;
+    position: relative;
+  }
+
+  .battery::after {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    right: 6px;
+    background: var(--ok);
+    border-radius: 1px;
+  }
+
+  .aurora {
+    position: absolute;
+    inset: -30% -20% auto -20%;
+    height: 520px;
+    background:
+      radial-gradient(260px 220px at 22% 30%, rgba(110, 107, 255, 0.4), transparent 70%),
+      radial-gradient(300px 220px at 78% 18%, rgba(157, 123, 255, 0.26), transparent 70%),
+      radial-gradient(260px 220px at 52% 58%, rgba(61, 220, 151, 0.12), transparent 70%);
+    filter: blur(34px);
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  .screen {
+    position: absolute;
+    inset: 0;
+    padding: 62px 20px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow: hidden;
+  }
+
+  .scroll {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    overflow: hidden;
+    mask-image: linear-gradient(180deg, #000 88%, transparent 100%);
+  }
+
+  .top-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .greet {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .date {
+    margin-top: 4px;
+    color: var(--sub);
+    font-size: 12px;
+  }
+
+  .avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #6e6bff, #9d7bff);
+    box-shadow: 0 10px 24px rgba(110, 107, 255, 0.35);
+    flex: none;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+  }
+
+  .stat {
+    padding: 12px 13px;
+    border-radius: 16px;
+    border: 1px solid var(--line-soft);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+  }
+
+  .stat .num {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .stat .num.brand { color: #a9a6ff; }
+  .stat .num.ok { color: var(--ok); }
+  .stat .lbl {
+    margin-top: 2px;
+    color: var(--dim);
+    font-size: 10.5px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2px;
+  }
+
+  .section-head h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .section-head .hint {
+    color: var(--dim);
+    font-size: 10.5px;
+  }
+
+  .card {
+    position: relative;
+    padding: 15px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
+  }
+
+  .card.glow {
+    border-color: rgba(110, 107, 255, 0.42);
+    box-shadow:
+      0 0 0 1px rgba(110, 107, 255, 0.12),
+      0 18px 50px rgba(110, 107, 255, 0.18);
+    background:
+      radial-gradient(320px 160px at 100% 0%, rgba(110, 107, 255, 0.16), transparent 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  }
+
+  .card-title {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .course {
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .meta {
+    margin-top: 4px;
+    color: var(--sub);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .meta .dim { color: var(--dim); }
+
+  .ring {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    flex: none;
+    background: conic-gradient(var(--accent) 0deg 268deg, rgba(255, 255, 255, 0.08) 268deg 360deg);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 22px rgba(110, 107, 255, 0.35);
+  }
+
+  .ring span {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #0c0e15;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: #b9b6ff;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 9px;
+  }
+
+  .badge {
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .badge.wait {
+    color: #b9b6ff;
+    background: rgba(110, 107, 255, 0.16);
+    border: 1px solid rgba(110, 107, 255, 0.22);
+  }
+
+  .badge.ok {
+    color: var(--ok);
+    background: rgba(61, 220, 151, 0.12);
+    border: 1px solid rgba(61, 220, 151, 0.2);
+  }
+
+  .badge.fail {
+    color: var(--fail);
+    background: rgba(255, 107, 129, 0.12);
+    border: 1px solid rgba(255, 107, 129, 0.2);
+  }
+
+  .badge.cloud {
+    color: #9ad9ff;
+    background: rgba(80, 170, 255, 0.12);
+    border: 1px solid rgba(80, 170, 255, 0.2);
+  }
+
+  .accounts-line {
+    margin-top: 9px;
+    color: var(--sub);
+    font-size: 10.5px;
+    line-height: 1.55;
+  }
+
+  .accounts-line b {
+    color: #cfd3e6;
+    font-weight: 600;
+  }
+
+  .btn {
+    margin-top: 12px;
+    height: 42px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #6e6bff, #8f6bff);
+    box-shadow: 0 12px 26px rgba(110, 107, 255, 0.24);
+  }
+
+  .btn.ghost {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--line);
+    box-shadow: none;
+    color: var(--text);
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 13px;
+    border-radius: 15px;
+    border: 1px solid var(--line-soft);
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .row .name {
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .row .sub {
+    margin-top: 2px;
+    color: var(--dim);
+    font-size: 10px;
+  }
+
+  .row .go {
+    color: #a9a6ff;
+    font-size: 11px;
+  }
+
+  .chips {
+    display: flex;
+    gap: 8px;
+  }
+
+  .chip {
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--sub);
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+
+  .chip.active {
+    color: #fff;
+    background: rgba(110, 107, 255, 0.22);
+    border-color: rgba(110, 107, 255, 0.42);
+  }
+
+  .record {
+    display: flex;
+    gap: 10px;
+    padding: 12px 13px;
+    border-radius: 16px;
+    border: 1px solid var(--line-soft);
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex: none;
+    box-shadow: 0 0 12px currentColor;
+  }
+
+  .dot.ok { background: var(--ok); color: var(--ok); }
+  .dot.fail { background: var(--fail); color: var(--fail); }
+
+  .record .main { flex: 1; min-width: 0; }
+
+  .record .t1 {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .record .t2 {
+    margin-top: 3px;
+    color: var(--sub);
+    font-size: 10.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .record .result {
+    font-size: 10.5px;
+    font-weight: 700;
+    flex: none;
+    align-self: center;
+  }
+
+  .record .result.ok { color: var(--ok); }
+  .record .result.fail { color: var(--fail); }
+
+  .tabbar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 86px;
+    padding: 8px 18px 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    background: linear-gradient(180deg, rgba(7, 8, 12, 0.1), rgba(7, 8, 12, 0.94) 44%);
+    backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    z-index: 12;
+  }
+
+  .tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: #6b7288;
+    font-size: 9.5px;
+  }
+
+  .tab.active { color: #b9b6ff; }
+
+  .tab svg { width: 20px; height: 20px; }
+
+  .fab {
+    position: absolute;
+    right: 22px;
+    bottom: 102px;
+    width: 56px;
+    height: 56px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #6e6bff, #9d7bff);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 18px 40px rgba(110, 107, 255, 0.42);
+    z-index: 13;
+  }
+
+  .fab svg { width: 24px; height: 24px; }
+
+  .list-card {
+    padding: 14px;
+    border-radius: 20px;
+    border: 1px solid var(--line-soft);
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .account {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .account:last-child { border-bottom: none; }
+
+  .account .who {
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .account .sub {
+    margin-top: 2px;
+    color: var(--dim);
+    font-size: 10px;
+  }
+
+  .account .actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .link {
+    color: #a9a6ff;
+    font-size: 10.5px;
+  }
+
+  .link.danger { color: var(--fail); }
+
+  .switch {
+    width: 44px;
+    height: 26px;
+    border-radius: 999px;
+    background: rgba(110, 107, 255, 0.45);
+    position: relative;
+    flex: none;
+  }
+
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+
+  .logout {
+    height: 44px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: var(--fail);
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 107, 129, 0.22);
+    background: rgba(255, 107, 129, 0.07);
+  }
+
+  .version {
+    text-align: center;
+    color: var(--dim);
+    font-size: 10px;
+    margin-top: 2px;
+  }
+
+  .features {
+    margin-top: 26px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.02);
+    overflow: hidden;
+  }
+
+  .features .head {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .features .head h2 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .features .head span {
+    color: var(--dim);
+    font-size: 11px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  th, td {
+    padding: 12px 18px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--dim);
+    font-weight: 600;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  td { color: var(--sub); }
+  td strong { color: var(--text); font-weight: 600; }
+
+  .pri {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 700;
+  }
+
+  .pri.p0 { color: #ffb4c0; background: rgba(255, 107, 129, 0.12); }
+  .pri.p1 { color: #c8c5ff; background: rgba(110, 107, 255, 0.16); }
+  .pri.p2 { color: var(--sub); background: rgba(255, 255, 255, 0.06); }
+
+  .notes {
+    margin-top: 26px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .note {
+    padding: 18px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .note h4 { margin: 0 0 8px; font-size: 13px; }
+  .note p { margin: 0; color: var(--sub); font-size: 11.5px; line-height: 1.7; }
+
+  @media (max-width: 1100px) {
+    .notes { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="page-head">
+    <div class="eyebrow">iOS · SwiftUI · UI Preview</div>
+    <h1>海棠校园签到通</h1>
+    <p>基于现有 Android 功能与签到规则重绘的 iOS 界面方向 · 深色 Linear 风格 · 动态极光与卡片流光</p>
+  </header>
+
+  <div class="tokens">
+    <div class="token"><span class="swatch" style="background:#07080c;color:#07080c"></span>背景 #07080C</div>
+    <div class="token"><span class="swatch" style="background:#12141B;color:#12141B"></span>卡片 #12141B</div>
+    <div class="token"><span class="swatch" style="background:#6E6BFF;color:#6E6BFF"></span>强调 #6E6BFF</div>
+    <div class="token"><span class="swatch" style="background:#3DDC97;color:#3DDC97"></span>成功 #3DDC97</div>
+    <div class="token"><span class="swatch" style="background:#FF6B81;color:#FF6B81"></span>失败 #FF6B81</div>
+    <div class="token">字体 SF Pro / PingFang SC</div>
+    <div class="token">圆角 20–22pt</div>
+    <div class="token">卡片按压 0.975 缩放</div>
+  </div>
+
+  <section class="screens">
+    <!-- 首页 -->
+    <div class="phone-wrap">
+      <p class="phone-label">01 · 首页</p>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span class="right">5G <span class="battery"></span></span></div>
+        <div class="aurora"></div>
+        <div class="screen">
+          <div class="top-row">
+            <div>
+              <div class="greet">下午好</div>
+              <div class="date">12月3日 星期四</div>
+            </div>
+            <div class="avatar">C</div>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><div class="num brand">1</div><div class="lbl">待签到</div></div>
+            <div class="stat"><div class="num ok">28</div><div class="lbl">已完成</div></div>
+            <div class="stat"><div class="num">14</div><div class="lbl">课程</div></div>
+          </div>
+
+          <div class="scroll">
+            <div class="section-head"><h3>待签到</h3><span class="hint">手动刷新后更新</span></div>
+
+            <div class="card glow">
+              <div class="card-title">
+                <div>
+                  <div class="course">信号与系统分析</div>
+                  <div class="meta">普通签到 · 12月3日 09:55 · <span class="dim">剩余 12 分钟</span></div>
+                </div>
+                <div class="ring"><span>12'</span></div>
+              </div>
+              <div class="accounts-line">待签：<b>马增龙</b></div>
+              <div class="btn">立即签到</div>
+            </div>
+
+            <div class="section-head"><h3>最近课程</h3><span class="hint">14 门</span></div>
+            <div class="row"><div><div class="name">电路与电子技术</div><div class="sub">马卫超</div></div><span class="go">查看</span></div>
+            <div class="row"><div><div class="name">计算机网络</div><div class="sub">袁雪霞</div></div><span class="go">查看</span></div>
+            <div class="row"><div><div class="name">电磁场与电磁波5.6.7</div><div class="sub">王芳</div></div><span class="go">查看</span></div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg>首页</div>
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h8v4H8zM5 7h14v14H5zM9 12h6M9 16h4"/></svg>签到</div>
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg>记录</div>
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>我的</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 签到 -->
+    <div class="phone-wrap">
+      <p class="phone-label">02 · 签到</p>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span class="right">5G <span class="battery"></span></span></div>
+        <div class="aurora"></div>
+        <div class="screen">
+          <div class="top-row">
+            <div class="greet" style="font-size:24px">签到</div>
+            <div class="badge ok" style="margin-top:6px">刷新</div>
+          </div>
+          <div class="meta" style="margin-top:-6px">待签到 1 · 已完成 28 · 已过期 3</div>
+
+          <div class="chips">
+            <div class="chip active">全部</div>
+            <div class="chip">待签到</div>
+            <div class="chip">已完成</div>
+          </div>
+
+          <div class="scroll">
+            <div class="card glow">
+              <div class="card-title">
+                <div>
+                  <div class="course">海棠校园</div>
+                  <div class="meta">二维码+位置签到 · 12月3日 01:03 · <span class="dim">剩余 8 分钟</span></div>
+                </div>
+                <div class="ring"><span>8'</span></div>
+              </div>
+              <div class="accounts-line">待签：<b>马增龙、刘纯瑜</b></div>
+              <div class="btn">扫码签到（含位置）</div>
+            </div>
+
+            <div class="card glow">
+              <div class="card-title">
+                <div>
+                  <div class="course">海棠校园</div>
+                  <div class="meta">手势+位置签到 · 12月3日 01:00 · <span class="dim">剩余 5 分钟</span></div>
+                </div>
+                <div class="ring"><span>5'</span></div>
+              </div>
+              <div class="accounts-line">待签：<b>马增龙</b></div>
+              <div class="btn">画手势签到（含位置）</div>
+            </div>
+
+            <div class="card" style="opacity:.55">
+              <div class="card-title">
+                <div>
+                  <div class="course">海棠校园</div>
+                  <div class="meta">二维码签到 · 12月3日 00:35</div>
+                </div>
+                <div class="badge ok">已完成</div>
+              </div>
+              <div class="accounts-line">已完成：<b>刘纯瑜</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="fab"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10"/></svg></div>
+        <div class="tabbar">
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg>首页</div>
+          <div class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h8v4H8zM5 7h14v14H5zM9 12h6M9 16h4"/></svg>签到</div>
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg>记录</div>
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>我的</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 记录 -->
+    <div class="phone-wrap">
+      <p class="phone-label">03 · 记录</p>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span class="right">5G <span class="battery"></span></span></div>
+        <div class="aurora"></div>
+        <div class="screen">
+          <div class="top-row">
+            <div class="greet" style="font-size:24px">记录</div>
+            <div class="badge cloud" style="margin-top:6px">云端 41 条</div>
+          </div>
+          <div class="meta" style="margin-top:-6px">本机 + 云端记录 · 下拉刷新同步</div>
+
+          <div class="scroll">
+            <div class="section-head"><h3>今天 · 30 条</h3><span class="hint">12月3日</span></div>
+
+            <div class="record">
+              <span class="dot ok"></span>
+              <div class="main">
+                <div class="t1">电磁场与电磁波5.6.7 · 二维码签到</div>
+                <div class="t2">马增龙 · 07:57</div>
+              </div>
+              <span class="result ok">成功</span>
+            </div>
+
+            <div class="record">
+              <span class="dot ok"></span>
+              <div class="main">
+                <div class="t1">海棠校园 · 手势签到</div>
+                <div class="t2">戚艺豪 · 00:51</div>
+              </div>
+              <span class="result ok">成功</span>
+            </div>
+
+            <div class="record">
+              <span class="dot fail"></span>
+              <div class="main">
+                <div class="t1">海棠校园 · 二维码+位置签到</div>
+                <div class="t2">刘纯瑜 · 00:52 · 签到失败，请重新扫描</div>
+              </div>
+              <span class="result fail">失败</span>
+            </div>
+
+            <div class="record">
+              <span class="dot ok"></span>
+              <div class="main">
+                <div class="t1">海棠校园 · 二维码签到</div>
+                <div class="t2">caun · 00:52</div>
+              </div>
+              <span class="result ok">成功</span>
+            </div>
+
+            <div class="section-head"><h3>昨天 · 11 条</h3><span class="hint">12月2日</span></div>
+            <div class="record" style="opacity:.8">
+              <span class="dot fail"></span>
+              <div class="main">
+                <div class="t1">海棠校园 · 手势+位置签到</div>
+                <div class="t2">戚艺豪 · 23:58 · locationAuthError_LCR001</div>
+              </div>
+              <span class="result fail">失败</span>
+            </div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg>首页</div>
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h8v4H8zM5 7h14v14H5zM9 12h6M9 16h4"/></svg>签到</div>
+          <div class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg>记录</div>
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>我的</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 我的 -->
+    <div class="phone-wrap">
+      <p class="phone-label">04 · 我的</p>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span class="right">5G <span class="battery"></span></span></div>
+        <div class="aurora"></div>
+        <div class="screen">
+          <div class="greet" style="font-size:24px">我的</div>
+
+          <div class="scroll">
+            <div class="card">
+              <div class="top-row" style="align-items:center">
+                <div style="display:flex;align-items:center;gap:12px">
+                  <div class="avatar" style="width:46px;height:46px">C</div>
+                  <div>
+                    <div style="font-size:14px;font-weight:700">caun</div>
+                    <div class="meta" style="margin-top:2px">App 账号已登录</div>
+                  </div>
+                </div>
+                <div class="badge ok">已同步</div>
+              </div>
+            </div>
+
+            <div class="section-head"><h3>学习通账号</h3><span class="hint">2 个</span></div>
+            <div class="list-card">
+              <div class="account">
+                <div>
+                  <div class="who">马增龙 <span class="badge ok" style="margin-left:4px">当前</span></div>
+                  <div class="sub">账号 173****8296 · uid 321776618</div>
+                </div>
+                <div class="actions"><span class="link danger">删除</span></div>
+              </div>
+              <div class="account">
+                <div>
+                  <div class="who">刘纯瑜</div>
+                  <div class="sub">账号 182****0983 · uid 199817911</div>
+                </div>
+                <div class="actions"><span class="link">切换</span><span class="link danger">删除</span></div>
+              </div>
+              <div class="btn ghost" style="margin-top:10px">添加学习通账号</div>
+            </div>
+
+            <div class="section-head"><h3>设置</h3></div>
+            <div class="list-card">
+              <div class="account">
+                <div>
+                  <div class="who">刷新时自动签到</div>
+                  <div class="sub">不后台轮询，仅在手动刷新时提交普通签到</div>
+                </div>
+                <div class="switch"></div>
+              </div>
+              <div class="account">
+                <div>
+                  <div class="who">签到位置</div>
+                  <div class="sub">河南省鹤壁市淇滨区淇水关路东段 河南信息科技学院</div>
+                </div>
+                <div class="actions"><span class="link">选点</span></div>
+              </div>
+            </div>
+
+            <div class="logout">退出登录</div>
+            <div class="version">海棠校园签到通 v1.0.0</div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg>首页</div>
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h8v4H8zM5 7h14v14H5zM9 12h6M9 16h4"/></svg>签到</div>
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg>记录</div>
+          <div class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>我的</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="head">
+      <h2>功能清单 · Android → iOS</h2>
+      <span>按当前 Android 版本 0.7.8 对齐</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th style="width:26%">模块</th><th style="width:44%">iOS 实现方案</th><th style="width:14%">优先级</th><th style="width:16%">备注</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>App 账号登录 / 注册</strong></td><td>URLSession 调用 /api/app/login、/register；token 存 Keychain</td><td><span class="pri p0">P0 必须</span></td><td>进入 App 的前置门槛</td></tr>
+        <tr><td><strong>多学习通账号绑定</strong></td><td>WKWebView 加载学习通登录页，WKHTTPCookieStore 提取 Cookie，限制域名</td><td><span class="pri p0">P0 必须</span></td><td>不接触学习通密码</td></tr>
+        <tr><td><strong>账号资料</strong></td><td>解析账号管理页真实姓名 + 掩码手机号；失败时显示 uid</td><td><span class="pri p0">P0 必须</span></td><td>绑定后自动补齐</td></tr>
+        <tr><td><strong>账号同步 / 重登恢复</strong></td><td>/api/app/accounts 上传与拉取；Cookie 同时存 Keychain</td><td><span class="pri p0">P0 必须</span></td><td>退出登录不清学习通绑定</td></tr>
+        <tr><td><strong>四 Tab 主界面</strong></td><td>SwiftUI TabView：首页 / 签到 / 记录 / 我的</td><td><span class="pri p0">P0 必须</span></td><td>深色 + 极光背景</td></tr>
+        <tr><td><strong>活动聚合</strong></td><td>多账号并发拉取课程与 activelist，按 activeId 聚合，待签优先</td><td><span class="pri p0">P0 必须</span></td><td>卡片显示发布时间、待签账号</td></tr>
+        <tr><td><strong>普通签到</strong></td><td>stuSignajax，参数与 Android 一致</td><td><span class="pri p0">P0 必须</span></td><td>逐待签账号提交</td></tr>
+        <tr><td><strong>二维码签到</strong></td><td>AVFoundation 扫码，解析 id/enc，一次扫码签所有待签账号</td><td><span class="pri p0">P0 必须</span></td><td>只签被扫活动</td></tr>
+        <tr><td><strong>二维码 + 位置</strong></td><td>location / locationResult JSON，二维码活动 ifopenAddress=1 时启用</td><td><span class="pri p0">P0 必须</span></td><td>修复 LCR001 的关键</td></tr>
+        <tr><td><strong>手势签到</strong></td><td>SwiftUI Canvas 画板，1–9 点位拼接 signCode，先 checkSignCode 再提交</td><td><span class="pri p0">P0 必须</span></td><td>失败会锁定，需一次画准</td></tr>
+        <tr><td><strong>手势 + 位置</strong></td><td>手势提交流程中附加位置参数</td><td><span class="pri p0">P0 必须</span></td><td>按 ifopenAddress 判断</td></tr>
+        <tr><td><strong>位置签到</strong></td><td>CoreLocation 真实定位 + 预设位置；ifTiJiao=1</td><td><span class="pri p0">P0 必须</span></td><td>必须带非空地址</td></tr>
+        <tr><td><strong>预设位置选点</strong></td><td>MapKit 地图选点 + 逆地理地址，存 UserDefaults</td><td><span class="pri p1">P1</span></td><td>无预设则用真实定位</td></tr>
+        <tr><td><strong>记录：本地 + 云端</strong></td><td>本机记录 + /api/app/records 合并；批量上传 /records/batch</td><td><span class="pri p0">P0 必须</span></td><td>按天分组，显示账号</td></tr>
+        <tr><td><strong>手动刷新，无轮询</strong></td><td>只在刷新按钮 / 下拉 / 扫码后查询</td><td><span class="pri p0">P0 必须</span></td><td>避免 API 限流</td></tr>
+        <tr><td><strong>限制访问提示</strong></td><td>识别 API_ACCESS_BLOCKED，显示解除时间，限制期停止请求</td><td><span class="pri p1">P1</span></td><td>每账号独立冷却</td></tr>
+        <tr><td><strong>刷新时自动签到</strong></td><td>开关控制，仅手动刷新时提交普通签到</td><td><span class="pri p2">P2</span></td><td>默认关闭</td></tr>
+        <tr><td><strong>构建与签名</strong></td><td>GitHub Actions macOS 构建未签名 IPA，全能签自行签名</td><td><span class="pri p0">P0 必须</span></td><td>Windows 无法直接编译 iOS</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="notes">
+    <div class="note">
+      <h4>交互与动效</h4>
+      <p>极光背景缓慢漂移；待签卡片外发光；卡片按压 0.975 缩放；倒计时环按剩余时间收缩；Tab 切换淡入；下拉刷新使用系统样式。</p>
+    </div>
+    <div class="note">
+      <h4>安全边界</h4>
+      <p>仓库只放源码与设计稿，不提交 data/、Cookie、token、管理员密码、签名证书。App 内 token 与学习通 Cookie 存 Keychain。</p>
+    </div>
+    <div class="note">
+      <h4>构建方式</h4>
+      <p>GitHub Actions 使用 macOS Runner 执行 xcodebuild，产出未签名 IPA。你用全能签导入并签名安装，不需要 Mac。</p>
+    </div>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# 敏感数据与密钥
+data/
+*.pem
+*.key
+*.p12
+*.mobileprovision
+*.cer
+*.keystore
+*.jks
+.env
+.env.*
+secrets.json
+
+# Android
+app-android/**/build/
+app-android/.gradle/
+app-android/local.properties
+*.apk
+*.aab
+
+# iOS
+ios/build/
+ios/DerivedData/
+ios/**/*.xcuserstate
+ios/**/xcuserdata/
+*.ipa
+*.app
+
+# 通用
+.DS_Store
+Thumbs.db
+*.log
+.screenshots/
+.toolchain/
+.trae-html-share-packages/
